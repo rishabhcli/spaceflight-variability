@@ -18,10 +18,10 @@ for i,(g,x) in enumerate(G.items()):
     y=len(G)-i;r=R[g];hot=g in('Thymus','Soleus');col='#b3261e' if hot else '#5f6b7a'
     for j,(_,z) in enumerate(x.iterrows()): a.plot(z.med_lnVR,y+.22,'o',ms=3.2,mfc='none' if z.role!='discovery' else col,mec=col,mew=.8,alpha=.75)
     a.plot([r['lo'],r['hi']],[y-.12]*2,color=col,lw=1.8);a.plot(r['m'],y-.12,'D',color=col,ms=4.5)
-a.set_yticks(range(1,len(G)+1),[f"{g} ({R[g]['k']})" for g in list(G)[::-1]],fontsize=7);a.axvline(0,color='k',lw=.6,ls=':');a.set_xlabel('Median ln(SD flight / SD ground)',fontsize=7);a.tick_params(axis='x',labelsize=7);a.set_title('a  Mouse-to-mouse spread, by tissue',fontsize=8,loc='left')
+a.set_yticks(range(1,len(G)+1),[f"{g} ({R[g]['k']})" for g in list(G)[::-1]],fontsize=7);a.axvline(0,color='k',lw=.6,ls=':');a.set_xlabel('Median ln(SD flight / SD ground)',fontsize=7);a.tick_params(axis='x',labelsize=7);a.set_title('a  Animal-to-animal spread, by tissue',fontsize=7.5,loc='left')
 b=ax[1];rows=[('Flight, RR-1',P[P.osd=='OSD-104'].iloc[0],1),('Flight, RR-23',H[H.osd=='OSD-770'].iloc[0],1),('Unload+X-ray+CORT',H[H.osd=='OSD-935'].iloc[0],0),('Unloading, 6 mo',H[H.osd=='OSD-295a'].iloc[0],0),('Unloading, 22-24 mo',H[H.osd=='OSD-295b'].iloc[0],0)]
 for i,(n,z,h) in enumerate(rows):
     y=len(rows)-i;col='#b3261e' if h else '#1f5f8b';b.plot([z.med_lnVR-1.96*z.null_sd,z.med_lnVR+1.96*z.null_sd],[y,y],color=col,lw=1.8);b.plot(z.med_lnVR,y,'D',color=col,ms=4.5)
-b.set_yticks(range(1,6),[r[0] for r in rows[::-1]],fontsize=7);b.axvline(0,color='k',lw=.6,ls=':');b.tick_params(axis='x',labelsize=7);b.set_xlabel('Median ln(SD exposed / SD control)',fontsize=7);b.set_title('b  Soleus: flight vs ground analogs',fontsize=8,loc='left')
+b.set_yticks(range(1,6),[r[0] for r in rows[::-1]],fontsize=7);b.axvline(0,color='k',lw=.6,ls=':');b.tick_params(axis='x',labelsize=7);b.set_xlabel('Median ln(SD exposed / SD control)',fontsize=7);b.set_title('b  Soleus, flight and ground analogs',fontsize=7.5,x=-.45,loc='left')
 for q in ax:[q.spines[s].set_visible(False) for s in('top','right')]
 plt.tight_layout(pad=.4);plt.savefig('fig1.png',dpi=300);plt.savefig('fig1.svg')
